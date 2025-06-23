@@ -1,35 +1,35 @@
-# 🩺 FreeDoc - Réserve ton docteur
+# 🩺 FreeDoc - Book Your Doctor
 
-Bienvenue sur **FreeDoc**, une mini application Rails qui simule un système de réservation de rendez-vous médicaux.  
-Ce projet est réalisé dans le cadre de la formation The Hacking Project, pour s'entraîner à la modélisation de bases de données relationnelles avec Ruby on Rails.
+Welcome to **FreeDoc**, a mini Rails application that simulates a simple doctor appointment booking system.  
+This project is part of The Hacking Project curriculum and aims to practice building relational databases using Ruby on Rails.
 
-## 🚀 Objectif pédagogique
+## 🎯 Learning Objectives
 
-- Créer un projet Rails sans vues ni controllers (backend pur).
-- Utiliser les modèles, relations `belongs_to`, `has_many`, `has_many :through`.
-- Travailler avec les migrations et les seeds.
-- Manipuler les données en console avec ActiveRecord.
+- Build a Rails app focused only on the backend (models & database).
+- Practice setting up relations like `belongs_to`, `has_many`, and `has_many :through`.
+- Work with migrations and seed data.
+- Interact with the data using ActiveRecord via the Rails console.
 
-## ⚙️ Modèles et relations
+## ⚙️ Models and Relationships
 
-### 📁 Modèles créés
+### 📁 Models
 
-- `Doctor` : prénom, nom, spécialité, code postal
-- `Patient` : prénom, nom
-- `Appointment` : date, doctor_id, patient_id
+- `Doctor`: `first_name`, `last_name`, `specialty`, `zip_code`
+- `Patient`: `first_name`, `last_name`
+- `Appointment`: `date`, `doctor_id`, `patient_id`
 
-### 🔗 Relations
+### 🔗 Relationships
 
-- Un docteur a plusieurs rendez-vous (`has_many :appointments`)
-- Un patient a plusieurs rendez-vous (`has_many :appointments`)
-- Un rendez-vous appartient à un seul docteur et un seul patient (`belongs_to`)
-- Un docteur a plusieurs patients **à travers** les rendez-vous (`has_many :patients, through: :appointments`)
-- Un patient a plusieurs docteurs **à travers** les rendez-vous (`has_many :doctors, through: :appointments`)
+- A doctor has many appointments.
+- A patient has many appointments.
+- An appointment belongs to one doctor and one patient.
+- A doctor has many patients **through** appointments.
+- A patient has many doctors **through** appointments.
 
-## 🛠️ Installation
+## 🛠️ Setup Instructions
 
 ```bash
-git clone https://github.com/ton_pseudo/freedoc.git
+git clone https://github.com/your-username/freedoc.git
 cd freedoc
 bundle install
 rails db:create
